@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iqbal Chat</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"><style>
+:root{--bg:#f0f2f7;--cd:#fff;--fg:#111;--ac:#2f7bff;--e:cubic-bezier(.22,1,.36,1)}
+:root.d{--bg:#0c0f16;--cd:#151a24;--fg:#f4f4f4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0 auto;max-width:600px;height:100dvh;display:flex;flex-direction:column;background:var(--bg) radial-gradient(color-mix(in srgb,var(--fg) 30%,transparent) 1px,transparent 1.5px) 0 0/20px 20px;color:var(--fg);font:600 15px "Space Grotesk",system-ui,sans-serif}
+header,footer,nav,#quote{display:flex;gap:8px;align-items:center;background:var(--cd);border:2.5px solid var(--fg);margin:6px 8px;padding:8px;box-shadow:4px 4px 0 var(--fg)}
+header b,.grow{flex:1;min-width:0}
+small{display:block;font:500 11px "JetBrains Mono",monospace;opacity:.75;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vf{width:16px;height:16px;fill:var(--ac);stroke:var(--fg);vertical-align:-3px;margin-left:5px}
+button,input,label.b{border:2.5px solid var(--fg);background:var(--cd);color:var(--fg);font:inherit;padding:8px 10px;box-shadow:2px 2px 0 var(--fg);cursor:pointer;transition:transform .2s var(--e),background .2s}
+button:hover,label.b:hover,.on,#send{background:var(--ac);color:#fff}
+button:active,label.b:active{transform:translate(2px,2px);box-shadow:none}
+input{min-width:0;cursor:text}input[type=file]{display:none}
+nav button{flex:1}
+main{flex:1;overflow-y:auto;padding:4px 12px;display:flex;flex-direction:column;gap:10px}
+main>*{flex:none;animation:in .3s var(--e)}
+.av{width:44px;height:44px;flex:none;object-fit:cover;border:2.5px solid var(--fg);background:var(--ac);transition:transform .4s var(--e)}
+.av:hover{transform:rotate(-8deg) scale(1.1)}
+.row{display:flex;gap:10px;align-items:center;background:var(--cd);border:2.5px solid var(--fg);box-shadow:3px 3px 0 var(--fg);padding:9px;cursor:pointer;transition:transform .2s var(--e)}
+.row:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ac)}
+.badge{background:var(--ac);color:#fff;border:2px solid var(--fg);padding:1px 7px}
+.m{max-width:82%;align-self:flex-start;background:var(--cd);border:2.5px solid var(--fg);box-shadow:3px 3px 0 var(--fg);padding:8px 10px;overflow-wrap:anywhere;white-space:pre-wrap;cursor:pointer}
+.m.me{align-self:flex-end;background:var(--ac);color:#fff}
+.m img{display:block;max-width:100%}.m audio{width:220px;max-width:100%}.m a{color:inherit}
+.q{border-left:5px solid var(--fg);background:#8883;padding:3px 8px;margin-bottom:5px;font-size:12px}
+.m small{text-align:right}.read{color:#7dffb0;font-weight:700}
+#emo{display:flex;flex-wrap:wrap;gap:4px;margin:0 8px}#emo button{font-size:22px;padding:4px 8px}
+dialog{background:var(--cd);color:var(--fg);border:2.5px solid var(--fg);box-shadow:6px 6px 0 var(--ac);width:min(92vw,340px);padding:16px}
+dialog[open]{display:flex;flex-direction:column;gap:10px;animation:in .3s var(--e)}
+dialog::backdrop{background:#000b}dialog img,video{max-width:100%;max-height:60vh;align-self:center}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="vf" viewBox="0 0 24 24"><polygon points="12.00,1.00 14.36,3.21 17.50,2.47 18.43,5.57 21.53,6.50 20.79,9.64 23.00,12.00 20.79,14.36 21.53,17.50 18.43,18.43 17.50,21.53 14.36,20.79 12.00,23.00 9.64,20.79 6.50,21.53 5.57,18.43 2.47,17.50 3.21,14.36 1.00,12.00 3.21,9.64 2.47,6.50 5.57,5.57 6.50,2.47 9.64,3.21"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/></symbol></svg>
+<header id="top"><img class="av" src="https://www.image2url.com/r2/default/images/1798228388216-f3a41fe0-3a88-471d-abfb-a5c525650d10.jpg" alt="Iqbal"><b>Iqbal Chat<svg class="vf"><use href="#vf"/></svg><small id="st">Menyambung...</small></b><button id="new">+ Chat</button><button id="set">Profil</button></header>
+<header id="head" hidden><button id="back">&lt;</button><img class="av" id="hav" alt=""><b><span id="hname"></span><small id="hst"></small></b><button id="vc">Suara</button><button id="vd">Video</button></header>
+<nav id="nav"><button data-t="chat" class="on">Chat</button><button data-t="status">Status</button></nav>
+<input id="cari" placeholder="Cari..." style="margin:0 12px 8px">
+<main id="box"></main>
+<div id="quote" hidden><span class="grow"></span><button>x</button></div>
+<div id="emo" hidden></div>
+<footer id="foot" hidden><button id="eb">:)</button><label class="b">+<input type="file" id="file"></label><input class="grow" id="msg" placeholder="Ketik pesan" autocomplete="off"><button id="mic">Rekam</button><button id="send">Kirim</button></footer>
+<dialog id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),UP='https://clooud.my.id/uploder/';
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+let myId=localStorage.getItem('chatId');
+if(!myId){myId='iq-'+Math.random().toString(36).slice(2,10);localStorage.setItem('chatId',myId)}
+let db={me:{name:'Gw',av:''},c:{},status:[],dark:matchMedia('(prefers-color-scheme:dark)').matches};
+let idb,peer,cur=null,tab='chat',reply=null,typingT,rec,call;
+const conns={},online=id=>conns[id]?.open;
+const save=()=>idb&&idb.transaction('kv','readwrite').objectStore('kv').put(db,'db');
+const aman=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('data:'))?u:'';
+const huruf=n=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#2f7bff"/><text x="40" y="54" font-size="40" font-family="sans-serif" fill="#fff" text-anchor="middle">${(n||'?')[0].toUpperCase().replace(/[<&]/,'?')}</text></svg>`);
+const ava=p=>{const i=el('img','av');i.src=p.av||huruf(p.name);return i};
+const jam=t=>new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+const ringkas=m=>!m?'Belum ada pesan':m.del?'Pesan dihapus':m.type==='text'?m.body:{img:'Foto',audio:'Voice note',file:'File'}[m.type];
+const kontak=id=>db.c[id]||(db.c[id]={name:id,av:'',msgs:[],unread:0});
+
+function render(){
+  const room=!!cur,box=$('box'),q=$('cari').value.toLowerCase();
+  $('head').hidden=$('foot').hidden=!room;$('top').hidden=$('nav').hidden=$('cari').hidden=room;
+  if(!room){$('quote').hidden=$('emo').hidden=true}
+  box.replaceChildren();
+  if(room){
+    const c=db.c[cur];$('hav').src=c.av||huruf(c.name);$('hname').textContent=c.name;
+    $('hst').textContent=c.typing?'sedang mengetik...':online(cur)?'online':'offline';
+    c.msgs.forEach(m=>{
+      const d=el('div','m'+(m.me?' me':''));
+      if(m.re)d.append(el('div','q',m.re));
+      if(m.del)d.append(el('i','', 'Pesan dihapus'));
+      else if(m.type==='img'){const i=el('img');i.src=m.body;d.append(i)}
+      else if(m.type==='audio'){const a=el('audio');a.controls=true;a.src=m.body;d.append(a)}
+      else if(m.type==='file'){const a=el('a','','Unduh: '+m.name);a.href=m.body;a.download=m.name;d.append(a)}
+      else d.append(m.body);
+      const s=el('small','',jam(m.at)+' ');
+      if(m.me)s.append(el('span',m.st===3?'read':'',['menunggu','✓','✓✓','✓✓'][m.st]));
+      d.append(s);d.onclick=e=>{if(!['AUDIO','A'].includes(e.target.tagName))menu(m)};box.append(d);
+    });
+    box.scrollTop=1e9;
+  }else if(tab==='chat'){
+    const list=Object.entries(db.c).filter(([,c])=>c.name.toLowerCase().includes(q)).sort((a,b)=>(b[1].msgs.at(-1)?.at||0)-(a[1].msgs.at(-1)?.at||0));
+    list.forEach(([id,c])=>{
+      const r=el('div','row'),t=el('div','grow');t.append(el('div','',c.name+(online(id)?' • online':'')),el('small','',c.typing?'sedang mengetik...':ringkas(c.msgs.at(-1))));
+      r.append(ava(c),t);if(c.unread)r.append(el('span','badge',c.unread));r.onclick=()=>buka(id);box.append(r);
+    });
+    if(!list.length)box.append(el('div','row','Belum ada chat. Pencet + Chat.'));
+  }else{
+    const add=el('div','row','+ Buat status (teks / foto)');add.onclick=buatStatus;box.append(add);
+    db.status=db.status.filter(s=>Date.now()-s.at<864e5);
+    db.status.filter(s=>s.name.toLowerCase().includes(q)).forEach(s=>{
+      const r=el('div','row'),t=el('div','grow');t.append(el('div','',s.name),el('small','',jam(s.at)));r.append(ava(s),t);
+      r.onclick=()=>{const i=s.img&&el('img');if(i)i.src=s.img;modal(el('b','',s.name),i||'',el('div','',s.text))};box.append(r);
+    });
+  }
+}
+function modal(...n){const d=$('dlg'),x=el('button','','Tutup');x.onclick=()=>d.close();d.replaceChildren(...n.filter(Boolean),x);if(!d.open)d.showModal()}
+const btn=(t,f)=>{const b=el('button','',t);b.onclick=()=>{$('dlg').close();f()};return b};
+function buka(id){cur=id;db.c[id].unread=0;baca();sambung(id);save();render()}
+function baca(){const c=db.c[cur];c.msgs.filter(m=>!m.me&&!m.seen).forEach(m=>{if(online(cur)){conns[cur].send({k:'st',id:m.id,st:3});m.seen=true}})}
+function menu(m){
+  modal(btn('Balas',()=>{reply=ringkas(m).slice(0,80);$('quote').hidden=false;$('quote').firstChild.textContent=reply}),
+    m.type==='text'&&!m.del&&btn('Salin',()=>navigator.clipboard.writeText(m.body)),
+    m.me&&!m.del&&online(cur)&&btn('Hapus untuk semua',()=>{m.del=true;m.body='';conns[cur].send({k:'del',id:m.id});save();render()}),
+    btn('Hapus di HP gw',()=>{const c=db.c[cur];c.msgs=c.msgs.filter(x=>x!==m);save();render()}));
+}
+const paket=m=>({k:'msg',id:m.id,type:m.type,body:m.body,name:m.name,re:m.re,at:m.at});
+function kirim(type,body,name){
+  const m={id:crypto.randomUUID(),me:true,type,body,name,re:reply,at:Date.now(),st:0};
+  db.c[cur].msgs.push(m);reply=null;$('quote').hidden=true;
+  if(online(cur)){conns[cur].send(paket(m));m.st=1}else sambung(cur);
+  save();render();
+}
+function sambung(id){if(peer&&!peer.disconnected&&!conns[id])pakai(peer.connect(id,{reliable:true}))}
+function pakai(c){
+  const id=c.peer;conns[id]=c;
+  c.on('open',()=>{
+    c.send({k:'hai',me:db.me});
+    kontak(id).msgs.filter(m=>m.me&&m.st===0&&!m.del).forEach(m=>{c.send(paket(m));m.st=1});
+    if(cur===id)baca();
+    db.status.filter(s=>s.mine&&Date.now()-s.at<864e5).forEach(s=>c.send({k:'status',s}));
+    save();render();
+  });
+  c.on('data',d=>terima(id,d));
+  c.on('close',()=>{if(conns[id]===c)delete conns[id];render()});
+  c.on('error',()=>{delete conns[id];render()});
+}
+function terima(id,d){
+  if(!d)return;const p=kontak(id);
+  if(d.k==='hai'){p.name=String(d.me?.name||id).slice(0,20);p.av=aman(d.me?.av)}
+  else if(d.k==='msg'&&['text','img','audio','file'].includes(d.type)){
+    if(p.msgs.some(m=>m.id===d.id))return;
+    const body=d.type==='text'?String(d.body):aman(d.body);
+    p.msgs.push({id:d.id,type:d.type,body,name:String(d.name||'file'),re:d.re&&String(d.re),at:Date.now()});p.typing=false;
+    conns[id].send({k:'st',id:d.id,st:2});
+    if(cur===id&&!document.hidden)baca();else p.unread++;
+    navigator.vibrate?.(80);
+  }
+  else if(d.k==='st'){const m=p.msgs.find(x=>x.id===d.id);if(m)m.st=d.st===3?3:2}
+  else if(d.k==='del'){const m=p.msgs.find(x=>x.id===d.id&&!x.me);if(m){m.del=true;m.body=''}}
+  else if(d.k==='typing'){p.typing=true;clearTimeout(p.tt);const t=setTimeout(()=>{p.typing=false;render()},1800);p.tt=Number(t)}
+  else if(d.k==='status'&&d.s){
+    if(!db.status.some(s=>s.id===d.s.id))db.status.unshift({id:d.s.id,at:+d.s.at||Date.now(),text:String(d.s.text||''),img:aman(d.s.img),name:p.name,av:p.av});
+  }
+  save();render();
+}
+const dataURL=f=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(f)});
+async function kecil(f,max,kotak){
+  const b=await createImageBitmap(f),s=Math.min(b.width,b.height),sw=kotak?s:b.width,sh=kotak?s:b.height,k=Math.min(1,max/Math.max(sw,sh)),c=el('canvas');
+  c.width=sw*k;c.height=sh*k;c.getContext('2d').drawImage(b,(b.width-sw)/2,(b.height-sh)/2,sw,sh,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.75);
+}
+function buatStatus(){
+  const t=el('input'),f=el('input'),l=el('label','b','Pilih foto'),go=el('button','on','Pasang');
+  t.placeholder='Tulis status';f.type='file';f.accept='image/*';l.append(f);f.onchange=()=>l.firstChild.textContent='Foto dipilih';
+  go.onclick=async()=>{
+    const s={id:crypto.randomUUID(),at:Date.now(),text:t.value,img:f.files[0]?await kecil(f.files[0],900):'',name:db.me.name,av:db.me.av,mine:true};
+    if(!s.text&&!s.img)return;
+    db.status.unshift(s);Object.values(conns).forEach(c=>c.open&&c.send({k:'status',s}));save();$('dlg').close();render();
+  };
+  modal(t,l,go);
+}
+function profil(){
+  const pv=ava(db.me),n=el('input'),l=el('label','b','Upload avatar'),f=el('input'),info=el('small','','Avatar disimpan di cloud, yang punya link bisa liat');
+  let av=db.me.av;n.value=db.me.name;f.type='file';f.accept='image/*';l.append(f);pv.style.cssText='width:100px;height:100px;align-self:center';
+  f.onchange=async()=>{
+    info.textContent='Mengupload...';
+    try{
+      const fd=new FormData();fd.append('files[]',await (await fetch(await kecil(f.files[0],256,true))).blob(),'avatar.jpg');
+      const j=await (await fetch(UP,{method:'POST',body:fd})).json(),u=aman(j.files?.[0]?.url);
+      if(!u)throw new Error(j.message||'ditolak server');
+      av=pv.src=u;info.textContent='Berhasil, pencet Simpan';
+    }catch(e){info.textContent='Upload gagal: '+e.message}
+  };
+  modal(pv,l,n,info,btn('Simpan',()=>{db.me={name:n.value.trim()||'Gw',av};Object.values(conns).forEach(c=>c.open&&c.send({k:'hai',me:db.me}));save();render()}),
+    btn('Bagikan ID gw',bagikan),btn('Mode gelap / terang',()=>{db.dark=!db.dark;tema();save()}));
+}
+async function bagikan(){
+  const url=location.href.split('#')[0]+'#'+myId;
+  try{await navigator.share({url,text:'ID chat gw: '+myId})}catch(e){const i=el('input');i.value=url;modal(el('b','','Kirim link ini'),i)}
+}
+function chatBaru(isi){
+  const i=el('input');i.placeholder='ID temen';i.value=isi||'';
+  modal(el('small','','ID lu: '+myId),i,btn('Mulai chat',()=>{const id=i.value.trim();if(id&&id!==myId){kontak(id);buka(id)}}));
+}
+const tema=()=>document.documentElement.classList.toggle('d',db.dark);
+/* telepon suara & video */
+function layar(c,lokal){
+  call=c;const v=el('video'),x=el('button','on','Akhiri');v.autoplay=v.playsInline=true;
+  const tutup=()=>{lokal.getTracks().forEach(t=>t.stop());$('dlg').close();call=null};
+  c.on('stream',s=>v.srcObject=s);c.on('close',tutup);x.onclick=()=>{c.close();tutup()};
+  $('dlg').replaceChildren(el('b','',kontak(c.peer).name),v,x);if(!$('dlg').open)$('dlg').showModal();
+}
+async function telepon(video){
+  if(!online(cur))return modal(el('b','','Temen lagi offline'));
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true,video});layar(peer.call(cur,s,{metadata:{video}}),s)}
+  catch(e){modal(el('b','','Izin mic/kamera ditolak'))}
+}
+async function masuk(c){
+  if(call||!db.c[c.peer]||!confirm(db.c[c.peer].name+' nelepon. Angkat?'))return c.close();
+  const s=await navigator.mediaDevices.getUserMedia({audio:true,video:!!c.metadata?.video});c.answer(s);layar(c,s);
+}
+$('vc').onclick=()=>telepon(false);$('vd').onclick=()=>telepon(true);
+$('dlg').addEventListener('cancel',e=>{if(call)e.preventDefault()});
+$('back').onclick=()=>{cur=null;render()};
+$('new').onclick=()=>chatBaru();$('set').onclick=profil;$('cari').oninput=render;
+[...$('nav').children].forEach(b=>b.onclick=()=>{tab=b.dataset.t;[...$('nav').children].forEach(n=>n.classList.toggle('on',n===b));render()});
+$('send').onclick=()=>{const t=$('msg').value.trim();if(t){$('msg').value='';kirim('text',t)}};
+$('msg').onkeydown=e=>{if(e.key==='Enter')$('send').click()};
+$('msg').oninput=()=>{if(online(cur)&&Date.now()-(typingT||0)>1200){typingT=Date.now();conns[cur].send({k:'typing'})}};
+$('quote').lastChild.onclick=()=>{reply=null;$('quote').hidden=true};
+'😀 😂 🤣 😍 😎 😭 😡 🥺 👍 🙏 🔥 ❤️ 🎉 💀 🗿 👀'.split(' ').forEach(x=>{const b=el('button','',x);b.onclick=()=>$('msg').value+=x;$('emo').append(b)});
+$('eb').onclick=()=>$('emo').hidden=!$('emo').hidden;
+$('file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(f.type.startsWith('image/'))return kirim('img',await kecil(f,1280));
+  if(f.size>5e6)return modal(el('b','','Maksimal file 5 MB'));
+  kirim('file',await dataURL(f),f.name);
+};
+$('mic').onclick=async()=>{
+  if(rec){rec.stop();return}
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({audio:true}),bits=[],ke=cur;
+    rec=new MediaRecorder(s);rec.ondataavailable=e=>bits.push(e.data);
+    rec.onstop=async()=>{s.getTracks().forEach(t=>t.stop());const t=rec.mimeType;rec=null;$('mic').textContent='Rekam';$('mic').className='';const u=await dataURL(new Blob(bits,{type:t}));if(cur===ke)kirim('audio',u)};
+    rec.start();$('mic').textContent='Stop';$('mic').className='on';
+  }catch(e){modal(el('b','','Izin mic ditolak'))}
+};
+function mulai(){
+  tema();render();
+  if(!window.Peer){$('st').textContent='Gagal memuat, cek internet';return}
+  peer=new Peer(myId);
+  peer.on('open',()=>{$('st').textContent='Online';Object.keys(db.c).forEach(sambung);const h=location.hash.slice(1);if(h&&h!==myId){history.replaceState(null,'',location.pathname);chatBaru(h)}});
+  peer.on('connection',c=>{if(!db.c[c.peer]&&!confirm(c.peer+' mau chat. Terima?'))return c.close();kontak(c.peer);pakai(c)});
+  peer.on('call',masuk);
+  peer.on('disconnected',()=>{$('st').textContent='Terputus, menyambung lagi...';setTimeout(()=>peer.destroyed||peer.reconnect(),3000)});
+  peer.on('error',e=>{if(e.type==='peer-unavailable'){const id=String(e.message).split(' ').pop();delete conns[id];render()}else $('st').textContent='Gagal: '+e.type});
+  setInterval(()=>Object.keys(db.c).forEach(id=>{if(!online(id)){delete conns[id];sambung(id)}}),15000);
+}
+const o=indexedDB.open('iqbalchat',1);
+o.onupgradeneeded=()=>o.result.createObjectStore('kv');
+o.onsuccess=()=>{idb=o.result;const g=idb.transaction('kv').objectStore('kv').get('db');g.onsuccess=()=>{
+  if(g.result)db=g.result;else try{Object.assign(db.me,JSON.parse(localStorage.getItem('chatMe')))}catch(e){}
+  mulai();
+}};
+o.onerror=mulai;
+</script></body></html>
